@@ -35,5 +35,5 @@ Rafael David Mota López, estudiante de Ingeniería en Tecnologías de la Inform
 
 ## Demo en vivo
 
-https://ticketflow-livid.vercel.app
+https://ticketflow-livid.vercel.app/login<h2>Acceso demo (1 minuto, sin crear cuenta)</h2><p>En el login pulsa <strong>Entrar como Usuario</strong>, <strong>Técnico</strong> o <strong>Admin TI</strong>. Ya hay 32 tickets ficticios cargados. Acceso manual: <code>usuario@ticketflow.demo</code>, <code>tecnico@ticketflow.demo</code> o <code>admin@ticketflow.demo</code>, contraseña pública solo-demo <code>Demo1234!</code>.</p><p><strong>Límites:</strong> cuentas compartidas con datos ficticios; no ingreses información personal ni reutilices esa contraseña. La siembra demo solo reescribe <code>demo-ticket-1..32</code> y no borra tickets reales. La protección real depende de las reglas de Firestore del proyecto Firebase (no versionadas en este repo): antes de guardar datos reales, restringe por rol/UID y excluye a las cuentas demo de datos no-demo.</p>
 
