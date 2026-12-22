@@ -1,4 +1,4 @@
-﻿import { collection, doc, setDoc, getDocs, deleteDoc } from 'firebase/firestore';
+﻿import { doc, setDoc } from 'firebase/firestore';
 import { db } from './firebase';
 import { Category, Priority, TicketStatus } from '@/types';
 
@@ -18,7 +18,7 @@ export const DEMO_USERS = {
   },
   admin: {
     uid: '06E0etFNlXUn4VocRfi28KoMMnp1',
-    name: 'Rafael Mota (Admin TI)',
+    name: 'Admin Demo (Admin TI)',
     email: 'admin@ticketflow.demo',
     role: 'admin' as const,
   },
@@ -42,11 +42,10 @@ export async function seedDatabase() {
     await setDoc(doc(db, 'users', u.uid), u);
   }
 
-  const existing = await getDocs(collection(db, 'tickets'));
-  for (const d of existing.docs) {
-    await deleteDoc(doc(db, 'tickets', d.id));
-  }
+  // Siembra idempotente: IDs fijos demo-ticket-1..32; nunca borra la colección.
+  // Solo se crean/reescriben documentos demo; tickets reales quedan intactos.
 
+  
   const now = Date.now();
   const statuses: TicketStatus[] = ['resuelto', 'cerrado', 'en_curso', 'abierto'];
 
@@ -67,9 +66,9 @@ export async function seedDatabase() {
       ? createdAt + resolutionDelayMin * 60000
       : undefined;
 
-    const ticketRef = doc(collection(db, 'tickets'));
+    const ticketRef = doc(db, 'tickets', `demo-ticket-${i}`);
     await setDoc(ticketRef, {
-      id: ticketRef.id,
+      id: ticketRef.id, isDemo: true,
       code: `TK-${1000 + i}`,
       title: `${sample.title} (#${i})`,
       description: sample.desc,
