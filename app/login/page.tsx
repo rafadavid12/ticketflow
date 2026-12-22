@@ -79,7 +79,7 @@ export default function LoginPage() {
 
         <div className="mt-8 pt-6 border-t border-slate-200">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 text-center mb-3">
-            Acceso Rápido Demo (1 Clic)
+            Entrar como demo (1 clic, sin crear cuenta)</p><p className="text-xs text-slate-500 text-center mb-3">Cuentas compartidas con datos ficticios: no ingreses información personal. Acceso manual: usuario@, tecnico@ o admin@ticketflow.demo · contraseña Demo1234!
           </p>
           <div className="grid grid-cols-1 gap-2">
             <button
