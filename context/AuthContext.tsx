@@ -28,7 +28,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (firebaseUser) {
         const snap = await getDoc(doc(db, 'users', firebaseUser.uid));
         if (snap.exists()) {
-          setUser(snap.data() as UserProfile);
+          const profile = snap.data() as UserProfile; const demo = Object.values(DEMO_USERS).find((u) => u.email === firebaseUser.email); setUser(demo ? { ...profile, name: demo.name, role: demo.role } : profile);
         } else {
           const foundDemo = Object.values(DEMO_USERS).find((u) => u.email === firebaseUser.email);
           setUser(
