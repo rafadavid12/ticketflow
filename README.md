@@ -32,3 +32,8 @@ Next.js, TypeScript, Firebase y Recharts.
 ## Autor
 
 Rafael David Mota López, estudiante de Ingeniería en Tecnologías de la Información y Comunicaciones, Instituto Tecnológico de Toluca. Promedio general 8.5. GitHub github.com/rafadavid12
+
+## Demo en vivo
+
+https://ticketflow-livid.vercel.app
+
