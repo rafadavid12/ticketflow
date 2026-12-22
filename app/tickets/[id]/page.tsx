@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import {
   doc, onSnapshot, updateDoc, collection, addDoc, query, where, setDoc
@@ -13,7 +13,7 @@ import { DEMO_USERS } from '@/lib/seedData';
 import Navbar from '@/components/Navbar';
 import { Send, Clock, AlertTriangle, CheckCircle, ArrowLeft } from 'lucide-react';
 
-export default function TicketDetailPage() {
+function TicketDetailPageContent() {
   const { id } = useParams<{ id: string }>();
   const { user } = useAuth();
   const router = useRouter();
@@ -225,3 +225,12 @@ export default function TicketDetailPage() {
     </div>
   );
 }
+
+export default function TicketDetailPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-slate-700">Cargando detalle del ticket...</div>}>
+      <TicketDetailPageContent />
+    </Suspense>
+  );
+}
+  
