@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TicketFlow
 
-## Getting Started
+Mesa de ayuda web para registrar, asignar y dar seguimiento a tickets de soporte técnico.
 
-First, run the development server:
+Proyecto personal de Rafael David Mota López (@rafadavid12).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Qué resuelve
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+En muchos equipos los reportes llegan por mensaje, correo o de palabra y se pierde quién lo atiende, qué tan urgente es y cuánto tardó en resolverse. TicketFlow ordena todo eso en un solo lugar, con estados, prioridades y tiempos de respuesta visibles.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Funciones
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Creación de tickets con estado y prioridad
+- Tres roles: usuario, técnico y administrador
+- Asignación de tickets a técnicos
+- SLA para medir tiempos de respuesta y resolución
+- Comentarios en cada ticket para dar seguimiento
+- Dashboard con indicadores por estado, prioridad y técnico
+- Exportación de tickets a CSV para reportes
 
-## Learn More
+## Tecnologías
 
-To learn more about Next.js, take a look at the following resources:
+Next.js, TypeScript, Firebase y Recharts.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Cómo correrlo en local
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Instala dependencias con npm install
+2. Configura tu proyecto de Firebase y agrega tus credenciales en .env.local
+3. Corre npm run dev
+4. Abre http://localhost:3000
 
-## Deploy on Vercel
+## Autor
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Rafael David Mota López, estudiante de Ingeniería en Tecnologías de la Información y Comunicaciones, Instituto Tecnológico de Toluca. Promedio general 8.5. GitHub github.com/rafadavid12
